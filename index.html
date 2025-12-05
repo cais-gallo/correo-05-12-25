@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para Yaz ❤️</title>
+
+<style>
+    body {
+        background: #f8b4b4;
+        font-family: "Georgia";
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    h1 {
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    #carta-container {
+        margin-top: 40px;
+        position: relative;
+        width: 350px;
+        height: 240px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #sobre {
+        width: 100%;
+        height: 100%;
+        background: #ff6f92;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+        position: relative;
+        overflow: hidden;
+        display: block;
+    }
+
+    #tapa {
+        width: 100%;
+        height: 100px;
+        background: #ff2f3c;
+        clip-path: polygon(50% 100%, 0 0, 100% 0);
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        transition: transform 0.8s ease;
+        transform-origin: top;
+    }
+
+    #carta {
+        width: 90%;
+        height: 70%;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        position: absolute;
+        bottom: -100%;
+        left: 5%;
+        transition: bottom 1s ease;
+        z-index: 1;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+    }
+
+    /* Botón abrir carta */
+    #abrir-btn {
+        margin-top: 25px;
+        padding: 12px 25px;
+        background: #ff2f3c;
+        border-radius: 20px;
+        border: none;
+        font-size: 18px;
+        color: white;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    /* Botones si/no */
+    #pregunta-botones {
+        margin-top: 20px;
+        display: none;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 20px;
+        color: white;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s ease;
+        position: relative;
+    }
+
+    #si-btn { background: #34c759; }
+    #no-btn { background: #ff3b30; }
+
+    #mensaje-cita {
+        margin-top: 25px;
+        font-size: 20px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Yaz, mi amor... te llegó una carta...</h1>
+
+<div id="carta-container">
+    <div id="sobre">
+        <div id="tapa"></div>
+
+        <div id="carta">
+            <h2>❤❤❤❤️</h2>
+            <p>
+                Hola mi amor,
+                Te gustaria ir a comer conmigo mañana?
+            </p>
+        </div>
+    </div>
+</div>
+
+<button id="abrir-btn">Abrir carta ❤️</button>
+
+<div id="pregunta-botones">
+    <button class="btn" id="si-btn">¡Sí!</button>
+    <button class="btn" id="no-btn">No</button>
+</div>
+
+
+<div id="mensaje-cita">
+    💕 Sabia que dirias que si 
+    Tú pones la sonrisa… yo pongo el resto. 💖
+</div>
+
+<script>
+    const abrir = document.getElementById("abrir-btn");
+    const si = document.getElementById("si-btn");
+    const no = document.getElementById("no-btn");
+    const pregunta = document.getElementById("pregunta-botones");
+    const mensajeCita = document.getElementById("mensaje-cita");
+
+    const tapa = document.getElementById("tapa");
+    const carta = document.getElementById("carta");
+
+    abrir.onclick = function () {
+        tapa.style.transform = "rotateX(180deg)";
+        carta.style.bottom = "10%";
+
+        abrir.style.display = "none";
+        pregunta.style.display = "block";
+    };
+
+    // Botón NO se mueve
+    no.onmouseover = function () {
+        no.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+    };
+
+    // Si dice que sí → SOLO muestra mensaje (YA NO abre nada)
+    si.onclick = function () {
+        pregunta.style.display = "none";
+        mensajeCita.style.display = "block";
+    };
+</script>
+
+</body>
+</html>
